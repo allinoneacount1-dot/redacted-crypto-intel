@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 40 10% 90%;
+    --card: 0 0% 5%;
+    --card-foreground: 40 10% 90%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 40 10% 90%;
+    --primary: 5 72% 49%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 40 10% 90%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 10%;
+    --accent-foreground: 40 10% 90%;
+    --destructive: 5 72% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 10% 90% / 0.08;
+    --input: 40 10% 90% / 0.08;
+    --ring: 5 72% 49%;
+    --radius: 0.25rem;
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 40 10% 90%;
+    --sidebar-primary: 5 72% 49%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 40 10% 90%;
+    --sidebar-border: 40 10% 90% / 0.08;
+    --sidebar-ring: 5 72% 49%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-war-room text-nav-hover;
+    font-family: 'Inter', sans-serif;
+    cursor: crosshair;
+  }
+
+  /* Normal cursor on interactive elements */
+  a, button, input, textarea, select, [role="button"], label {
+    cursor: pointer;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: rgba(208, 58, 43, 0.3);
+    color: #F0EFEA;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0C0C0C;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2B2B2B;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3B3B3B;
+  }
+}
+
+@layer components {
+  .film-grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cdefs%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='200' height='200' fill='%23000' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  .vignette-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.4) 100%);
+  }
+
+  .classification-header {
+    @apply font-mono text-xs tracking-[0.04em] uppercase text-mono-muted pb-3 border-b border-typewriter-ink/15;
+  }
+
+  .typewriter-text {
+    @apply font-document text-[0.95rem] leading-[1.65] text-typewriter-ink;
+  }
+
+  .stamp-text {
+    @apply font-stamp font-bold uppercase tracking-[0.12em];
+  }
+
+  .mono-data {
+    @apply font-mono text-[0.8rem] leading-[1.5] tracking-[0.02em];
+  }
+
+  .crt-panel {
+    background: #1A3A24;
+    border: 1px solid rgba(57, 255, 110, 0.15);
+    position: relative;
+  }
+
+  .crt-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .section-padding {
+    @apply px-[clamp(1.5rem,5vw,4rem)];
+  }
+
+  .max-content {
+    @apply max-w-[1280px] mx-auto;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
